@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Testes unitários e de fatia (não chamam a OpenAI, não precisam de chave).
+      # A suíte llm-eval fica de fora; rode-a localmente com: mvn test -Pllm-eval
+      - name: Build and test
+        run: mvn -B verify
